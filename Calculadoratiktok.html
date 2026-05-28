@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Tik Tok Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .label-text { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; margin-bottom: 0.25rem; display: block; text-align: center; }
+        .input-wrapper { position: relative; display: flex; align-items: center; background: #0f172a; border: 1px solid #1e293b; border-radius: 9999px; overflow: hidden; height: 50px; }
+        .color-bar { width: 6px; height: 100%; position: absolute; left: 0; }
+        input { background: transparent; width: 100%; padding: 0.75rem 1.5rem; color: white; font-weight: 600; text-align: center; border: none; outline: none; }
+        
+        .btn-calcular { width: 100%; margin-top: 1.5rem; padding: 1rem; background: #818cf8; color: white; border-radius: 9999px; font-weight: 800; text-transform: uppercase; font-size: 0.9rem; transition: all 0.3s ease; cursor: pointer; border: none; }
+        .btn-calcular:hover { background: #6366f1; transform: scale(1.02); }
+        
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        
+        .highlight-box { background: rgba(255, 255, 255, 0.08); box-shadow: 0 0 20px rgba(99, 102, 241, 0.15); border: 1px solid rgba(255, 255, 255, 0.1); }
+        
+        .status-good { color: #34d399 !important; }
+        .status-bad { color: #f87171 !important; }
+        .status-neutral { color: #d1d5db !important; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 min-h-screen p-4 md:p-12">
+    <div class="max-w-5xl mx-auto">
+        <header class="mb-10 text-center">
+            <h1 class="text-3xl font-extrabold text-white">Calculadora <span class="text-indigo-500">Tik Tok Shop</span></h1>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-6">
+                <section class="glass-card p-6 rounded-3xl">
+                    <h2 class="text-indigo-400 font-bold mb-4 uppercase text-xs tracking-widest text-center">Produto e Venda</h2>
+                    <div class="space-y-4">
+                        <div><label class="label-text">Valor de venda (R$)</label><div class="input-wrapper"><div class="color-bar bg-indigo-500"></div><input type="number" id="venda" value="59.99"></div></div>
+                        <div><label class="label-text">Custo produção (R$)</label><div class="input-wrapper"><div class="color-bar bg-indigo-500"></div><input type="number" id="prod" value="35"></div></div>
+                        <div><label class="label-text">Custo embalagem (R$)</label><div class="input-wrapper"><div class="color-bar bg-indigo-500"></div><input type="number" id="emb" value="1"></div></div>
+                    </div>
+                </section>
+                <section class="glass-card p-6 rounded-3xl">
+                    <h2 class="text-amber-400 font-bold mb-4 uppercase text-xs tracking-widest text-center">Taxas e Custos Extras</h2>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div><label class="label-text">Taxa Venda (%)</label><div class="input-wrapper"><div class="color-bar bg-amber-500"></div><input type="number" id="txValor" value="6"></div></div>
+                        <div><label class="label-text">Taxa Frete (%)</label><div class="input-wrapper"><div class="color-bar bg-amber-500"></div><input type="number" id="txFrete" value="6"></div></div>
+                        <div><label class="label-text">Nota fiscal (%)</label><div class="input-wrapper"><div class="color-bar bg-amber-500"></div><input type="number" id="nf" value="4.5"></div></div>
+                        <div><label class="label-text">Valor Fixo (R$)</label><div class="input-wrapper"><div class="color-bar bg-amber-500"></div><input type="number" id="fixo" value="4"></div></div>
+                        <div class="col-span-2"><label class="label-text">TikTok Ads (%)</label><div class="input-wrapper"><div class="color-bar bg-amber-500"></div><input type="number" id="ads" value="0"></div></div>
+                    </div>
+                </section>
+            </div>
+            <div class="space-y-6">
+                <section class="glass-card p-6 rounded-3xl">
+                    <h2 class="text-emerald-400 font-bold mb-4 uppercase text-xs tracking-widest text-center">Mercado</h2>
+                    <label class="label-text">Valor médio de mercado (R$)</label>
+                    <div class="input-wrapper"><div class="color-bar bg-emerald-500"></div><input type="number" id="conc" value="29.99"></div>
+                </section>
+                <div class="bg-indigo-950/50 p-8 rounded-3xl shadow-xl border border-indigo-500/20">
+                    <h2 class="text-indigo-200 font-bold mb-6 uppercase text-xs tracking-widest text-center">Lucro Líquido</h2>
+                    
+                    <div class="highlight-box p-6 rounded-2xl mb-6">
+                        <div class="flex items-baseline justify-center gap-2">
+                            <span id="resLucroR" class="text-5xl font-black text-white">R$ 0,00</span>
+                            <span id="resLucroP" class="text-xl text-white font-bold">0%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3 pt-2 text-xs text-indigo-200">
+                        <div class="flex items-center gap-3">
+                            <div class="dot bg-indigo-500"></div>
+                            <div class="flex flex-1 justify-between items-center font-bold text-base text-white">
+                                <span>Custo Total:</span><span id="resCustos">R$ 0,00</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="dot bg-amber-500"></div>
+                            <div class="flex flex-1 justify-between items-center">
+                                <span>Taxas Totais:</span><span id="resTaxas">R$ 0,00</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="dot bg-blue-400"></div>
+                            <div class="flex flex-1 justify-between items-center">
+                                <span>Custo Produto:</span><span id="resProdFinal">R$ 0,00</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 mt-4 border-t border-indigo-500/20 pt-4">
+                            <div class="dot bg-emerald-500"></div>
+                            <div class="flex flex-1 justify-between items-center font-bold text-base text-white">
+                                <span>Dif. Concorrente:</span>
+                                <div class="text-right">
+                                    <div id="resDifR">R$ 0,00</div>
+                                    <div id="resDifP" class="text-xs font-normal">0%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-calcular" onclick="calcular()">Calcular Resultados</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function formatar(num, dec = 2) { return num.toFixed(dec).replace('.', ','); }
+        function calcular() {
+            const venda = parseFloat(document.getElementById('venda').value) || 0;
+            const prod = parseFloat(document.getElementById('prod').value) || 0;
+            const emb = parseFloat(document.getElementById('emb').value) || 0;
+            const txV = (parseFloat(document.getElementById('txValor').value) || 0) / 100;
+            const txF = (parseFloat(document.getElementById('txFrete').value) || 0) / 100;
+            const nf = (parseFloat(document.getElementById('nf').value) || 0) / 100;
+            const ads = (parseFloat(document.getElementById('ads').value) || 0) / 100;
+            const fixo = parseFloat(document.getElementById('fixo').value) || 0;
+            const conc = parseFloat(document.getElementById('conc').value) || 0;
+
+            const custoProdTotal = prod + emb;
+            const taxasTotal = (venda * (txV + txF + nf + ads)) + fixo;
+            const custoTotal = custoProdTotal + taxasTotal;
+            const lucro = venda - custoTotal;
+            const lp = venda > 0 ? (lucro / venda) : 0;
+            
+            const difR = venda - conc;
+            // Cálculo: quantos % o seu preço é maior que o mercado
+            const difP = conc > 0 ? (difR / conc) : 0;
+            
+            const elLucroR = document.getElementById('resLucroR');
+            const elLucroP = document.getElementById('resLucroP');
+            const elDifR = document.getElementById('resDifR');
+            const elDifP = document.getElementById('resDifP');
+            
+            // Status Lucro
+            let status = (venda === 0 && custoTotal === 0) ? 'neutral' : (lucro >= 0 ? 'good' : 'bad');
+            elLucroR.className = `text-5xl font-black status-${status}`;
+            elLucroP.className = `text-xl font-bold status-${status}`;
+            
+            // Status Diferença
+            let difStatus = difR <= 0 ? 'good' : 'bad';
+            elDifR.className = `status-${difStatus}`;
+            elDifP.className = `status-${difStatus}`;
+            
+            elLucroR.innerText = `R$ ${formatar(lucro)}`;
+            elLucroP.innerText = `${formatar(lp * 100, 1)}%`;
+            document.getElementById('resCustos').innerText = `R$ ${formatar(custoTotal)}`;
+            document.getElementById('resTaxas').innerText = `R$ ${formatar(taxasTotal)}`;
+            document.getElementById('resProdFinal').innerText = `R$ ${formatar(custoProdTotal)}`;
+            elDifR.innerText = `R$ ${formatar(difR)}`;
+            elDifP.innerText = `${formatar(difP * 100, 1)}%`;
+        }
+    </script>
+</body>
+</html>
